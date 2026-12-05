@@ -9,6 +9,7 @@ import { getSupabase } from "@/lib/supabaseBrowser"
 import AdminPayments from "./AdminPayments"
 import AdminPremiumPayments from "./AdminPremiumPayments"
 import AdminAnnounce from "./AdminAnnounce"
+import AdminSuspicious from "./AdminSuspicious"
 import { FREE_FOR_AGENCIES } from "@/lib/agentPlans"
 
 type AdminAgent = {
@@ -389,6 +390,8 @@ export default function AdminAgents({ embedded = false }: { embedded?: boolean }
           <div id="announce">
             <AdminAnnounce />
           </div>
+          {/* Fake-looking accounts (temp-mail, many accounts on one phone): review and clean up */}
+          <AdminSuspicious />
           <label className="agent-filter">
             Status
             <select value={filter} onChange={(event) => setFilter(event.target.value as (typeof FILTERS)[number])}>
