@@ -63,7 +63,14 @@ export default function AccountLogin() {
         },
       })
       if (signUpError) {
-        setError(signUpError.message.toLowerCase().includes("already") ? t.signup.already : signUpError.message)
+        const msg = signUpError.message.toLowerCase()
+        setError(
+          msg.includes("already")
+            ? t.signup.already
+            : msg.includes("disposable") || msg.includes("database error saving new user")
+              ? "Please sign up with your real email (Gmail, Yahoo, Outlook, iCloud…). Temporary email addresses aren't accepted."
+              : signUpError.message,
+        )
         return
       }
       if (!data.session) {
