@@ -82,9 +82,12 @@ export default function Home() {
       const { data, error: rpcError } = await supabase.rpc("own_agent_home_stats")
       if (!rpcError && data) {
         const row = (Array.isArray(data) ? data[0] : data) as HomeStats | undefined
+        // Real pilgrims only (fake / throwaway accounts don't count; SQL: real_pilgrim_count).
+        const real = agent ? await supabase.rpc("real_pilgrim_count", { p_agent: agent.id }) : null
+        const realCount = real && !real.error && real.data ? Number((real.data as { real?: number }).real ?? 0) : null
         if (!cancelled && row) {
           setStats({
-            pilgrim_count: Number(row.pilgrim_count || 0),
+            pilgrim_count: realCount ?? Number(row.pilgrim_count || 0),
             leads_this_month: Number(row.leads_this_month || 0),
           })
           return
