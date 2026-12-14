@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server"
+import { notifyAgencyWaitlist } from "@/lib/agencyWaitlistPush"
 import { verificationGaps } from "@/lib/agentAccount"
 import { oneMonthFrom } from "@/lib/agentFormat"
 import { agentLanguage, sendAgentLifecycleEmail, sendInfoRequestEmail } from "@/lib/email"
@@ -98,6 +99,9 @@ export async function POST(request: Request) {
     if (data.status !== "active" || !data.verified) {
       return NextResponse.json({ error: "The agent was not verified." }, { status: 500 })
     }
+
+    // Pilgrims who tapped "Notify me" for this agency's country get a notification (never blocks verifying).
+    await notifyAgencyWaitlist(agentId)
 
     try {
       const email = await agentAddress(data)
