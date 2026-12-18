@@ -68,7 +68,7 @@ const tr: Dictionary = {
     p5: "Mikat uyarısı ve namaz widget'ı",
     p6: "Sınırsız yapay zeka rehberi",
     cta: "Premium'u görün",
-    price: "Aylık 0,99 $",
+    price: "Aylık 0,99 $ veya yıllık 9,99 $",
     free: "Kur'an sesi, namaz vakitleri ve umre ile hac rehberleri herkes için ücretsizdir.",
   },
   agentsBand: {

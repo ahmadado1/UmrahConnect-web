@@ -68,7 +68,7 @@ const fr: Dictionary = {
     p5: "Alerte Miqat et widget de prière",
     p6: "Guide IA illimité",
     cta: "Voir Premium",
-    price: "0,99 $ par mois",
+    price: "0,99 $ par mois ou 9,99 $ par an",
     free: "L'audio du Coran, les horaires de prière et les guides Omra et Hajj restent gratuits pour tous.",
   },
   agentsBand: {

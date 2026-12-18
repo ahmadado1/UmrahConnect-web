@@ -66,7 +66,7 @@ const en = {
     p5: "Miqat alert and home-screen prayer widget",
     p6: "Unlimited AI guide",
     cta: "See Premium",
-    price: "$0.99 a month",
+    price: "$0.99 a month or $9.99 a year",
     free: "Quran audio, prayer times and the Umrah and Hajj guides stay free for everyone.",
   },
   agentsBand: {
